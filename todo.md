@@ -1,0 +1,18 @@
+ - [ ] UI
+   - [ ] Display analytics
+   - [ ] Display alerts
+   - [ ] Device registry
+ - [ ] Data
+   - [ ] Gathering
+     - Need wifi access? mirroring on the switch? might be an attack surface issue
+     - Promiscuous mode
+   - [ ] Logging
+     - [ ] Format
+       - CSV?
+     - [ ] Encryption
+ - [ ] Alerts
+   - [ ] ML
+     - [ ] Find existing model
+   - [ ] Statistical analysis
+     - [ ] Formulate bell curve
+   - [ ] Backend interfacing w/ frontend
