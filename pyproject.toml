@@ -1,0 +1,11 @@
+[project]
+name = "anomaly_detector"
+version = "1.0.0"
+description = "Web app that monitors and displays captured network traffic"
+dependencies = [
+    "flask",
+]
+
+[build-system]
+requires = ["flit_core<4"]
+build-backend = "flit_core.buildapi"

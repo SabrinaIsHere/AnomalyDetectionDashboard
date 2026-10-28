@@ -1,14 +1,19 @@
  - [ ] UI
-   - [ ] Display analytics
-   - [ ] Display alerts
-   - [ ] Device registry
+   - [ ] Dark mode
+   - [ ] Dashboard
+     - [ ] Analytics
+     - [ ] Alerts
+     - [ ] Device registry
+   - [ ] Auth
+     - [ ] Make everything not ugly
  - [ ] Data
    - [ ] Gathering
      - Need wifi access? mirroring on the switch? might be an attack surface issue
      - Promiscuous mode
    - [ ] Logging
      - [ ] Format
-       - CSV?
+       - Definitely using sqlite
+       - [ ] Packet storage format
      - [ ] Encryption
  - [ ] Alerts
    - [ ] ML
