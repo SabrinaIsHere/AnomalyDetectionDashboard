@@ -6,18 +6,28 @@
      - [ ] Device registry
    - [ ] Auth
      - [ ] Make everything not ugly
+     - [ ] Account management
+   - [ ] Settings
  - [ ] Data
    - [ ] Gathering
      - Need wifi access? mirroring on the switch? might be an attack surface issue
-     - Promiscuous mode
-   - [ ] Logging
+     - Promiscuous mode?
+     - Only keep the last day or so? Construct bell curve and delete?
+   - [ ] Storing
      - [ ] Format
-       - Definitely using sqlite
+       - [x] Sqlite
        - [ ] Packet storage format
-     - [ ] Encryption
+     - [ ] Encryption (?)
  - [ ] Alerts
    - [ ] ML
      - [ ] Find existing model
    - [ ] Statistical analysis
      - [ ] Formulate bell curve
    - [ ] Backend interfacing w/ frontend
+ - [ ] Security
+   - [ ] HTTPS (?)
+   - [ ] Salt password hash
+   - [ ] Move to gunicorn
+ - [ ] Build system
+   - [ ] Switch to uv?
+   - [ ] Get virtual interpreter

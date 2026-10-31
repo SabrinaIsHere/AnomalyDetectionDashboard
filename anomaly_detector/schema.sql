@@ -5,11 +5,23 @@ DROP TABLE IF EXISTS traffic;
 CREATE TABLE users (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		username TEXT UNIQUE NOT NULL,
-		password TEXT NOT NULL
+		password TEXT NOT NULL,
+		admin BOOLEAN NOT NULL
 );
 
--- This is mostly a placeholder, it'll undergo significant revision when I've got the network sniffing up
-CREATE TABLE traffic (
+INSERT INTO users VALUES(1, "admin", "admin", true);
+
+-- Stores scraped traffic
+CREATE TABLE packets (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
-		value TEXT NOT NULL
+		if TEXT,
+		type TEXT,
+		protocol TEXT,
+		src TEXT,
+		dst TEXT,
+		sport INTEGER,
+		dport INTEGER,
+		length INTEGER,
+		timestamp DATETIME
 );
+

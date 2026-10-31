@@ -12,3 +12,7 @@ bp = Blueprint('data', __name__)
 def index():
     # TODO: Fetching and displaying traffic data
     return render_template('data/index.html')
+
+# Called every second to generate charts to display on dashboard
+def gen_charts():
+    print("gen charts called")

@@ -4,6 +4,9 @@ version = "1.0.0"
 description = "Web app that monitors and displays captured network traffic"
 dependencies = [
     "flask",
+    "matplotlib",
+    "scapy",
+    "Flask-APScheduler",
 ]
 
 [build-system]
