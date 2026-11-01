@@ -1,15 +1,12 @@
 # Handles scraping of packets and updating the database with them
 # Thanks to this solution https://github.com/secdev/scapy/issues/989#issuecomment-352422415
 # NOTE: Python interpreter needs raw packet capability for this to work, otherwise it'll error out. This is only doable on linux
-# TODO: Buffer writes to sqlite
 # TODO: Promiscuous mode
 
 import threading
-import sqlite3
 import mariadb
 import datetime
 from scapy.all import sniff, IP, TCP, UDP, ICMP
-from flask import current_app
 
 stop_event = threading.Event()
 db = None
@@ -28,11 +25,6 @@ def start_sniffing(app):
     global sniff_thread
     global db
     sniff_thread = threading.Thread(target=_sniff, args=(app.app_context(), stop_event,))
-    #db = mariadb.connect(
-    #    user="root",
-    #    host="localhost",
-    #    database="anomaly_detector"
-    #)
     db = mariadb.connect(**app.config['DATABASE'])
     # Keep if from getting mad at me for spawning a thread
     sniff_thread.start()
@@ -52,6 +44,7 @@ def stop_sniffing():
             break
 
 # Needs a new database connection to keep things thread safe
+# TODO: Clean this up a little
 # TODO: Look into persistent connection
 def record_packet(packet):
     global db
@@ -80,7 +73,6 @@ def record_packet(packet):
     dport = int(dport) if dport else None
     length = int(packet.len)
     timestamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    #db = sqlite3.connect(current_app.config['DATABASE'], detect_types=sqlite3.PARSE_DECLTYPES)
     cur = db.cursor()
     cur.execute("INSERT INTO packets (id, interface, type, protocol, src, dst, sport, dport, length, timestamp) VALUES((?), (?), (?), (?), (?), (?), (?), (?), (?), (?))", (
                None,
@@ -94,7 +86,5 @@ def record_packet(packet):
                length,
                timestamp
             ))
-    #cur.execute("SELECT * FROM packets")
-    #print(cur.fetchall()[-1])
     cur.close()
     db.commit()

@@ -2,6 +2,8 @@
    - [ ] Dark mode
    - [ ] Dashboard
      - [ ] Analytics
+       - [x] Volume graph
+       - [ ] Protocol graph
      - [ ] Alerts
      - [ ] Device registry
    - [ ] Auth
@@ -14,9 +16,9 @@
      - Promiscuous mode?
      - Only keep the last day or so? Construct bell curve and delete?
    - [ ] Storing
-     - [ ] Format
-       - [x] Sqlite
-       - [ ] Packet storage format
+     - [x] Format
+       - [x] MariaDB
+       - [x] Packet storage format
      - [ ] Encryption (?)
  - [ ] Alerts
    - [ ] ML
@@ -28,6 +30,3 @@
    - [ ] HTTPS (?)
    - [ ] Salt password hash
    - [ ] Move to gunicorn
- - [ ] Build system
-   - [ ] Switch to uv?
-   - [ ] Get virtual interpreter

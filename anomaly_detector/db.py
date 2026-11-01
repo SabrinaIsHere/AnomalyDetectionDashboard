@@ -1,10 +1,12 @@
+# I would really have preferred to use sqlite, but it doesn't do concurrency well enough to handle this use case
+
 import click
 import mariadb
 import mariadb.constants.CLIENT as CLIENT
-from datetime import datetime
 from flask import current_app, g
 from werkzeug.security import generate_password_hash
 
+# My concession to weird file issues with schema.sql
 schema = '''
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS traffic;
@@ -39,7 +41,6 @@ def get_db():
         g.db = mariadb.connect(
             **current_app.config['DATABASE'],
             client_flag=CLIENT.MULTI_STATEMENTS
-            #detect_types=sqlite3.PARSE_DECLTYPES
         )
 
     return g.db
@@ -65,10 +66,6 @@ def init_db_command():
     # Clear existing data and create tables
     init_db()
     click.echo('Initialized the database')
-
-#sqlite3.register_converter(
-#    "timestamp", lambda v: datetime.fromisoformat(v.decode())
-#)
 
 def init_app(app):
     app.teardown_appcontext(close_db)

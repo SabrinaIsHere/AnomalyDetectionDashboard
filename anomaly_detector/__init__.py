@@ -6,7 +6,6 @@ def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_mapping(
         SECRET_KEY='dev',
-        #DATABASE="mariadb://ad:ad@localhost:3306/anomaly_detector"
         # TODO: Not production ready
         DATABASE={
             'user' : "ad",
@@ -27,6 +26,7 @@ def create_app(test_config=None):
     # Ensure instance folder exists
     os.makedirs(app.instance_path, exist_ok=True)
 
+    # Call all the init stuff and register endpoints
     from . import db, auth, data
     db.init_app(app)
     app.register_blueprint(auth.bp)

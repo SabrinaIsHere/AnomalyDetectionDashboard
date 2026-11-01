@@ -13,28 +13,19 @@ bp = Blueprint('data', __name__)
 @bp.route('/')
 @login_required
 def index():
-    # TODO: Fetching and displaying traffic data
+    # TODO: Graphs other than volume
 
-    cur = g.db.cursor(dictionary=True)
-    #cur.execute("SELECT * FROM packets")
-    #packets = cur.fetchall()
-    cur.execute("SELECT timestamp, COUNT(*) AS num FROM packets GROUP BY timestamp ORDER BY count DESC")
+    cur = g.db.cursor()
+    # Get amount of packets by second
+    cur.execute("SELECT timestamp, COUNT(*) FROM packets GROUP BY timestamp")
     packet_volumes = cur.fetchall()
     cur.close()
-    #print(packet_volumes)
-    # Get all recorded seconds
-    # NOTE: What a mess
-    # TODO: This is too inefficient
-
-    #dates = {}
-    #for packet in packets:
-    #    if not packet['timestamp'] in dates:
-    #        dates[packet['timestamp']] = 1
-    #    else:
-    #        dates[packet['timestamp']] += 1
-    source = ColumnDataSource(data=dict(date=packet_volumes.keys(), number=packet_volumes.values()))
+    # Process into format bokeh likes
+    times, amounts = zip(*packet_volumes)
+    source = ColumnDataSource(data=dict(date=times, number=amounts))
+    # Define figure
     p = figure(title="Volume graph", height=350, sizing_mode="stretch_width", x_axis_type="datetime")
     p.line('date', 'number', source=source)
     script, div = components(p)
+    # Return template shown to user
     return render_template('data/index.html', script=script, div=div)
-    #return render_template('data/index.html')
