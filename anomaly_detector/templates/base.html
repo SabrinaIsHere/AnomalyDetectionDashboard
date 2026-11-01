@@ -1,5 +1,8 @@
 <!doctype html>
-<title>{% block title %}{% endblock %} - Anomaly Detector</title>
+<head>	
+		{% block head %}{% endblock %}
+		<title>{% block title %}{% endblock %} - Anomaly Detector</title>
+</head>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <nav>
   <h1>Anomaly Detector</h1>

@@ -1,14 +1,19 @@
 [project]
-name = "anomaly_detector"
-version = "1.0.0"
-description = "Web app that monitors and displays captured network traffic"
+name = "Anomaly_Detector"
+version = "0.1.0"
+description = "Simple plug and play web app to monitor home networks"
+readme = "README.md"
+authors = [
+    { name = "Sabrina Myers", email = "sunseed218@gmail.com" }
+]
+requires-python = ">=3.13"
 dependencies = [
-    "flask",
-    "matplotlib",
-    "scapy",
-    "Flask-APScheduler",
+    "bokeh>=3.10.1",
+    "flask>=3.1.3",
+    "flask-apscheduler>=1.13.1",
+    "scapy>=2.8.0",
 ]
 
 [build-system]
-requires = ["flit_core<4"]
-build-backend = "flit_core.buildapi"
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"

@@ -1,13 +1,20 @@
 import os
 from flask import Flask
-from flask_apscheduler import APScheduler
 
 def create_app(test_config=None):
     # Create and configure app
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_mapping(
         SECRET_KEY='dev',
-        DATABASE=os.path.join(app.instance_path, 'anomaly_detector.sqlite')
+        #DATABASE="mariadb://ad:ad@localhost:3306/anomaly_detector"
+        # TODO: Not production ready
+        DATABASE={
+            'user' : "ad",
+            'password' : "ad",
+            'host' : "localhost",
+            'port' : 3306,
+            'database' : "anomaly_detector"
+        }
     )
 
     if test_config is None:
@@ -29,8 +36,4 @@ def create_app(test_config=None):
     from . import scrape
     scrape.start_sniffing(app)
 
-    scheduler = APScheduler()
-    scheduler.add_job(func=data.gen_charts, id='job', trigger='interval', seconds=1)
-    scheduler.start()
-    
     return app

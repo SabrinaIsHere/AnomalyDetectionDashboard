@@ -25,3 +25,6 @@ Start server
 ```
 flask --app anomaly_detector run
 ```
+```
+uv run flask --app anomaly_detector run
+```

@@ -27,11 +27,13 @@ def register():
             username = username.strip()
             password = password.strip()
             try:
-                db.execute(
+                cur = db.cursor()
+                cur.execute(
                     "INSERT INTO users (username, password) VALUES (?, ?)",
                     (username, generate_password_hash(password))
                 )
                 db.commit()
+                cur.close()
             except db.IntegrityError:
                 error = f"User {username} is already registered"
             else:
@@ -53,10 +55,12 @@ def login():
             password = password.strip()
         db = get_db()
         error = None
-        user = db.execute(
-            "SELECT * FROM users WHERE username = ?", (username,)
-        ).fetchone()
+        cur = db.cursor(dictionary=True)
+        cur.execute("SELECT * FROM users WHERE username = ?", (username,))
+        user = cur.fetchone()
+        cur.close()
 
+        print(user)
         if user is None or not check_password_hash(user['password'], password):
             # Obfuscate if user or password was incorrect to prevent user enumeration
             error = "Incorrect username or password"
@@ -84,17 +88,26 @@ def load_logged_in_user():
     if user_id is None:
         g.user = None
     else:
-        g.user = get_db().execute(
-            "SELECT * FROM users WHERE id = ?", (user_id,)
-        ).fetchone()
+        cur = get_db().cursor()
+        cur.execute("SELECT * FROM users WHERE id = ?", (user_id,))
+        g.user = cur.fetchone()
+        cur.close()
 
 
 # Require user to be logged in to access the view
-# NOTE: Don't need privilege gradations I don't think, will maybe reevaluate later
 def login_required(view):
     @functools.wraps(view)
     def wrapped_view(**kwargs):
         if g.user is None:
+            return redirect(url_for('auth.login'))
+        return view(**kwargs)
+    return wrapped_view
+
+# Require user to be admin
+def admin_required(view):
+    @functools.wraps(view)
+    def wrapped_view(**kwargs):
+        if not g.user or not g.user.admin:
             return redirect(url_for('auth.login'))
         return view(**kwargs)
     return wrapped_view
