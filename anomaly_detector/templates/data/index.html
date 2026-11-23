@@ -11,11 +11,13 @@
 Traffic Volume
 </p>
 
-{{ div | safe }}
-{{ script | safe }}
+<!-- {{ div | safe }}
+		{{ script | safe }} -->
 
-<p>
-Not yet live updating due to time constraints, refresh the page to generate new graph
-</p>
+{% for plot in plots %}
+  {% for part in plot %}
+    {{ part | safe }}
+  {% endfor %}
+{% endfor %}
 
 {% endblock %}

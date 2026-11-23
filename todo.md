@@ -2,8 +2,9 @@
    - [ ] Dark mode
    - [ ] Dashboard
      - [ ] Analytics
+       - [x] Live Updates
        - [x] Volume graph
-       - [ ] Protocol graph
+       - [ ] Protocol graphs
      - [ ] Alerts
      - [ ] Device registry
    - [ ] Auth
@@ -30,3 +31,5 @@
    - [ ] HTTPS (?)
    - [ ] Salt password hash
    - [ ] Move to gunicorn
+ - [ ] Setup
+   - [ ] Setup script
