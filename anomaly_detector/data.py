@@ -1,5 +1,7 @@
 # Main part of the front end, defining index and all the stuff that displays network data to the user
 # This helped a lot: https://davidhamann.de/2018/02/11/integrate-bokeh-plots-in-flask-ajax/
+# TODO: Separate data stuff with prefix from dashboard maybe?
+# TODO: Configurable display of data from last x minutes
 
 from flask import Blueprint, flash, g, redirect, render_template, request, jsonify, url_for
 from werkzeug.exceptions import abort
@@ -18,25 +20,29 @@ def index():
     # TODO: Graphs other than volume
     plots = []
     plots.append(make_volume_plot())
-    return render_template('data/index.html', plots=plots)
+    plots.append(make_protocol_plot("tcp"))
+    plots.append(make_protocol_plot("udp"))
+    return render_template('data/index.html', plots=plots, devices=get_devices())
 
 def make_volume_plot():
-    cur = g.db.cursor()
-    # Get amount of packets by second
-    cur.execute("SELECT timestamp, COUNT(*) FROM packets GROUP BY timestamp")
-    packet_volumes = cur.fetchall()
-    cur.close()
-    # Process into format bokeh likes
-    times, amounts = zip(*packet_volumes)
-    #source = ColumnDataSource(data=dict(date=times, number=amounts))
     # TODO: Make this work with append somehow
     source = AjaxDataSource(data_url=url_for("data.volume"), polling_interval=2000, mode='replace')
-    #source = AjaxDataSource(data_url=request.url_root + 'volume/', polling_interval=2000, mode='replace')
-    source.data = dict(date=times, number=amounts)
+    source.data = dict(date=[], number=[])
     # Define figure
-    p = figure(title="Volume graph", height=350, sizing_mode="stretch_width", x_axis_type="datetime")
+    p = figure(title="Volume Graph", height=350, sizing_mode="stretch_width", x_axis_type="datetime")
     p.line('date', 'number', source=source)
-    #script, div = components(p)
+    # Return template shown to user
+    return components(p)
+
+# Protocol can be 'tcp' or 'udp'
+# Single function to combine udp and tcp plot logic
+def make_protocol_plot(protocol):
+    # TODO: Make this work with append somehow
+    source = AjaxDataSource(data_url=url_for(f"data.{protocol}"), polling_interval=2000, mode='replace')
+    source.data = dict(date=[], number=[])
+    # Define figure
+    p = figure(title=f"{protocol.upper()} Graph", height=350, sizing_mode="stretch_width", x_axis_type="datetime")
+    p.line('date', 'number', source=source)
     # Return template shown to user
     return components(p)
 
@@ -54,3 +60,43 @@ def volume():
         # Bokeh apparently requires timestamp format for this
         times.append(time.timestamp())
     return jsonify(date=times, number=amounts)
+
+@bp.route('/tcp', methods=['POST'])
+def tcp():
+    cur = g.db.cursor()
+    cur.execute("SELECT timestamp, COUNT(*) FROM packets WHERE type='TCP' GROUP BY timestamp")
+    packet_volumes = cur.fetchall()
+    cur.close()
+    times_bad_format, amounts = zip(*packet_volumes)
+    times = []
+    # TODO: Make this prettier
+    # TODO: Format is displaying wrong, sorting in ms buckets alongside seconds or whatever
+    for time in times_bad_format:
+        # Bokeh apparently requires timestamp format for this
+        times.append(time.timestamp())
+    return jsonify(date=times, number=amounts)
+
+@bp.route('/udp', methods=['POST'])
+def udp():
+    cur = g.db.cursor()
+    cur.execute("SELECT timestamp, COUNT(*) FROM packets WHERE type='UDP' GROUP BY timestamp")
+    packet_volumes = cur.fetchall()
+    cur.close()
+    times_bad_format, amounts = zip(*packet_volumes)
+    times = []
+    # TODO: Make this prettier
+    # TODO: Format is displaying wrong, sorting in ms buckets alongside seconds or whatever
+    for time in times_bad_format:
+        # Bokeh apparently requires timestamp format for this
+        times.append(time.timestamp())
+    return jsonify(date=times, number=amounts)
+
+# I don't think this needs to be live updating, might reevaluate, might add a refresh button
+# Just gets a list of all known IP addresses
+def get_devices():
+    cur = g.db.cursor()
+    #cur.execute("SELECT src, COUNT(*) FROM packets GROUP BY src")
+    cur.execute("SELECT DISTINCT src FROM packets")
+    src_ips = [ip[0] for ip in cur.fetchall()]
+    cur.close()
+    return src_ips

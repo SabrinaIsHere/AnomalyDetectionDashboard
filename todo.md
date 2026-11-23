@@ -6,7 +6,7 @@
        - [x] Volume graph
        - [ ] Protocol graphs
      - [ ] Alerts
-     - [ ] Device registry
+     - [x] Device registry
    - [ ] Auth
      - [ ] Make everything not ugly
      - [ ] Account management
@@ -16,7 +16,7 @@
      - Need wifi access? mirroring on the switch? might be an attack surface issue
      - Promiscuous mode?
      - Only keep the last day or so? Construct bell curve and delete?
-   - [ ] Storing
+   - [ ] Storage
      - [x] Format
        - [x] MariaDB
        - [x] Packet storage format
