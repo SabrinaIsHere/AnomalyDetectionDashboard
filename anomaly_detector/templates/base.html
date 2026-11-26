@@ -8,8 +8,10 @@
   <h1>Anomaly Detector</h1>
   <ul>
     {% if g.user %}
-      <li><span>{{ g.user['username'] }}</span>
+      <li><span>{{ g.user.username }}</span>
       <li><a href="{{ url_for('auth.logout') }}">Log Out</a>
+      <li><a href="{{ url_for('settings.preferences') }}">Preferences</a>
+      <li><a href="{{ url_for('data.index') }}">Dashboard</a>
     {% else %}
       <li><a href="{{ url_for('auth.register') }}">Register</a>
       <li><a href="{{ url_for('auth.login') }}">Log In</a>

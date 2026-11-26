@@ -10,7 +10,7 @@
    - [ ] Auth
      - [ ] Make everything not ugly
      - [ ] Account management
-   - [ ] Settings
+   - [x] Settings
  - [ ] Data
    - [ ] Gathering
      - Need wifi access? mirroring on the switch? might be an attack surface issue
@@ -31,5 +31,6 @@
    - [ ] HTTPS (?)
    - [ ] Salt password hash
    - [ ] Move to gunicorn
+   - [ ] Don't hard code db password (prompt user for it or smth in setup)
  - [ ] Setup
    - [ ] Setup script

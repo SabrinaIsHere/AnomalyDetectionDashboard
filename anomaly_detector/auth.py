@@ -60,7 +60,6 @@ def login():
         user = cur.fetchone()
         cur.close()
 
-        print(user)
         if user is None or not check_password_hash(user['password'], password):
             # Obfuscate if user or password was incorrect to prevent user enumeration
             error = "Incorrect username or password"

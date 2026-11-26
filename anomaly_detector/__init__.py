@@ -27,11 +27,12 @@ def create_app(test_config=None):
     os.makedirs(app.instance_path, exist_ok=True)
 
     # Call all the init stuff and register endpoints
-    from . import db, auth, data
+    from . import db, auth, data, settings
     db.init_app(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(data.bp)
     app.add_url_rule('/', endpoint='index')
+    app.register_blueprint(settings.bp)
 
     from . import scrape
     scrape.start_sniffing(app)

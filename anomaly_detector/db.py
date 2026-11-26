@@ -16,10 +16,11 @@ CREATE TABLE users (
                 id INTEGER PRIMARY KEY AUTO_INCREMENT,
                 username TEXT UNIQUE NOT NULL,
                 password TEXT NOT NULL,
-                admin BOOLEAN NOT NULL
+                admin BOOLEAN NOT NULL,
+                dark BOOLEAN DEFAULT false NOT NULL
 );
 
---INSERT INTO users VALUES(1, "admin", "admin", true);
+--INSERT INTO users VALUES(1, "admin", "admin", true, false);
 
 -- Stores scraped traffic
 CREATE TABLE packets (
