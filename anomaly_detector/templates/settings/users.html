@@ -1,15 +1,31 @@
 {% extends 'base.html' %}
 
 {% block header %}
-  <h1>{% block title %}User Settings{% endblock %}</h1>
+  <h1>{% block title %}Users{% endblock %}</h1>
 {% endblock %}
 
 {% block content %}
-  <form method="post">
-    <label for="username">Username</label>
-    <input name="username" id="username" required>
-    <label for="password">Password</label>
-    <input type="password" name="password" id="password" required>
-    <input type="submit" value="Log In">
-  </form>
+  <h2>Users</h2>
+    {% for user in users %}
+	  <h4>{{ user['username'] }}</h4>
+      <form method="post">
+        <label for="username">Username</label>
+		<input name="username" id="username" value={{ user['username'] }} required>
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password">
+		<input type="hidden" name="user_id" value={{ user['id'] }} required>
+	    <label for="checkbox">
+          <input type="checkbox" name="admin" id="admin" value="admin" {{ 'checked' if user['admin'] == 1 else '' }}> Admin
+		</label>
+        <input type="submit" name="modify_user" value="Save"><input type="submit" name="delete_user" value="Delete User">
+      </form>
+	{% endfor %}
+  <h2>Create User</h2>
+    <form method="post">
+      <label for="username">Username</label>
+      <input name="username" id="username" required>
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required>
+      <input type="submit" name="new_user" value="New User">
+    </form>
 {% endblock %}

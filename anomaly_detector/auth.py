@@ -87,7 +87,7 @@ def load_logged_in_user():
     if user_id is None:
         g.user = None
     else:
-        cur = get_db().cursor()
+        cur = get_db().cursor(dictionary=True)
         cur.execute("SELECT * FROM users WHERE id = ?", (user_id,))
         g.user = cur.fetchone()
         cur.close()

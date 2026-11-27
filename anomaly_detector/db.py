@@ -16,7 +16,7 @@ CREATE TABLE users (
                 id INTEGER PRIMARY KEY AUTO_INCREMENT,
                 username TEXT UNIQUE NOT NULL,
                 password TEXT NOT NULL,
-                admin BOOLEAN NOT NULL,
+                admin BOOLEAN DEFAULT false NOT NULL,
                 dark BOOLEAN DEFAULT false NOT NULL
 );
 

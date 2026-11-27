@@ -4,15 +4,18 @@
      - [ ] Analytics
        - [x] Live Updates
        - [x] Volume graph
-       - [ ] Protocol graphs
+       - [x] Protocol graphs
+       - [ ] Device specific stats
+       - [ ] Prettify
      - [ ] Alerts
      - [x] Device registry
    - [ ] Auth
      - [ ] Make everything not ugly
-     - [ ] Account management
+     - [x] Account management
    - [x] Settings
+   - [x] User Management
  - [ ] Data
-   - [ ] Gathering
+   - [x] Gathering
      - Need wifi access? mirroring on the switch? might be an attack surface issue
      - Promiscuous mode?
      - Only keep the last day or so? Construct bell curve and delete?
@@ -34,3 +37,4 @@
    - [ ] Don't hard code db password (prompt user for it or smth in setup)
  - [ ] Setup
    - [ ] Setup script
+   - [ ] Docker?

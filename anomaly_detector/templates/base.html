@@ -11,6 +11,9 @@
       <li><span>{{ g.user.username }}</span>
       <li><a href="{{ url_for('auth.logout') }}">Log Out</a>
       <li><a href="{{ url_for('settings.preferences') }}">Preferences</a>
+      {% if g.user['admin'] == 1 %}
+          <li><a href="{{ url_for('settings.users') }}">Manage Users</a>
+	  {% endif %}
       <li><a href="{{ url_for('data.index') }}">Dashboard</a>
     {% else %}
       <li><a href="{{ url_for('auth.register') }}">Register</a>
