@@ -36,3 +36,5 @@
  - [ ] Setup
    - [ ] Setup script
    - [ ] Docker?
+ - [ ] Bugs
+   - [ ] When setting darkmode the page doesn't refresh

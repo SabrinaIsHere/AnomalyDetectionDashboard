@@ -10,12 +10,13 @@ from anomaly_detector.db import get_db
 from bokeh.plotting import figure
 from bokeh.embed import components
 from bokeh.models.sources import AjaxDataSource
+from bokeh.themes import built_in_themes
 
 bp = Blueprint('data', __name__)
 
 # Helper function to get the current bokeh theme
 def get_bokeh_theme():
-    return 'dark_minimal' if g.user['dark'] == 1 else 'caliber'
+    return built_in_themes['dark_minimal' if g.user['dark'] == 1 else 'caliber']
 
 @bp.route('/')
 @login_required
@@ -47,7 +48,7 @@ def make_protocol_plot(protocol):
     p = figure(title=f"{protocol.upper()} Graph", height=350, sizing_mode="stretch_width", x_axis_type="datetime")
     p.line('date', 'number', source=source)
     # Return template shown to user
-    return components(p)
+    return components(p, theme=get_bokeh_theme())
 
 @bp.route('/volume', methods=['POST'])
 def volume():
