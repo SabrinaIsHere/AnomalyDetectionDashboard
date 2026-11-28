@@ -9,10 +9,13 @@ from anomaly_detector.auth import login_required
 from anomaly_detector.db import get_db
 from bokeh.plotting import figure
 from bokeh.embed import components
-from bokeh.models import ColumnDataSource
 from bokeh.models.sources import AjaxDataSource
 
 bp = Blueprint('data', __name__)
+
+# Helper function to get the current bokeh theme
+def get_bokeh_theme():
+    return 'dark_minimal' if g.user['dark'] == 1 else 'caliber'
 
 @bp.route('/')
 @login_required
@@ -32,7 +35,7 @@ def make_volume_plot():
     p = figure(title="Volume Graph", height=350, sizing_mode="stretch_width", x_axis_type="datetime")
     p.line('date', 'number', source=source)
     # Return template shown to user
-    return components(p)
+    return components(p, theme=get_bokeh_theme())
 
 # Protocol can be 'tcp' or 'udp'
 # Single function to combine udp and tcp plot logic

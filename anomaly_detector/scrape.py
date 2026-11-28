@@ -43,7 +43,12 @@ def stop_sniffing():
         if not sniff_thread.is_alive():
             break
 
+# Check if an ip is local
+def is_local(ip):
+    return ip.startswith('10.') or ip.startswith('192.168') or ip.startswith("172.16")
+
 # Needs a new database connection to keep things thread safe
+# Only records traffic originating from local addresses
 # TODO: Clean this up a little
 # TODO: Look into persistent connection
 def record_packet(packet):
@@ -53,6 +58,7 @@ def record_packet(packet):
     packet_type = None
     protocol = int(packet.proto)
     src = str(packet[IP].src)
+    if not is_local(src): return
     dst = str(packet[IP].dst)
     sport = None
     dport = None

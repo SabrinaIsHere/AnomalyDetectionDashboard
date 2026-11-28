@@ -9,21 +9,19 @@
        - [ ] Prettify
      - [ ] Alerts
      - [x] Device registry
-   - [ ] Auth
-     - [ ] Make everything not ugly
+   - [x] Auth
      - [x] Account management
    - [x] Settings
    - [x] User Management
- - [ ] Data
+ - [x] Data
    - [x] Gathering
      - Need wifi access? mirroring on the switch? might be an attack surface issue
      - Promiscuous mode?
      - Only keep the last day or so? Construct bell curve and delete?
-   - [ ] Storage
+   - [x] Storage
      - [x] Format
        - [x] MariaDB
        - [x] Packet storage format
-     - [ ] Encryption (?)
  - [ ] Alerts
    - [ ] ML
      - [ ] Find existing model
@@ -32,9 +30,9 @@
    - [ ] Backend interfacing w/ frontend
  - [ ] Security
    - [ ] HTTPS (?)
-   - [ ] Salt password hash
    - [ ] Move to gunicorn
    - [ ] Don't hard code db password (prompt user for it or smth in setup)
+   - [ ] Mariadb at rest encryption
  - [ ] Setup
    - [ ] Setup script
    - [ ] Docker?
