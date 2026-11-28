@@ -1,12 +1,12 @@
  - [ ] UI
-   - [ ] Dark mode
+   - [x] Dark mode
    - [ ] Dashboard
      - [ ] Analytics
        - [x] Live Updates
        - [x] Volume graph
        - [x] Protocol graphs
        - [ ] Device specific stats
-       - [ ] Prettify
+       - [ ] Show only last x minutes
      - [ ] Alerts
      - [x] Device registry
    - [x] Auth
@@ -33,8 +33,13 @@
    - [ ] Move to gunicorn
    - [ ] Don't hard code db password (prompt user for it or smth in setup)
    - [ ] Mariadb at rest encryption
+   - [ ] Forms not being encrypted?
  - [ ] Setup
    - [ ] Setup script
    - [ ] Docker?
  - [ ] Bugs
    - [ ] When setting darkmode the page doesn't refresh
+   - [ ] Devices button has to be clicked twice
+   - [ ] Graph displays microseconds
+   - [ ] Password required to change darkmode
+   - [ ] init-db does not create the alerts table

@@ -1,4 +1,5 @@
 # I would really have preferred to use sqlite, but it doesn't do concurrency well enough to handle this use case
+# TODO: Move init-db to setup script
 
 import click
 import mariadb
@@ -10,6 +11,7 @@ from werkzeug.security import generate_password_hash
 schema = '''
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS traffic;
+DROP TABLE IF EXISTS alerts;
 
 -- Needed for authentication, to prevent passive network discovery by attackers
 CREATE TABLE users (
@@ -34,6 +36,14 @@ CREATE TABLE packets (
                 dport INTEGER,
                 length INTEGER,
                 timestamp DATETIME
+);
+
+--- Buffer alerts
+CREATE TABLE alerts (
+                id INTEGER PRIMARY KEY AUTO_INCREMENT,
+                device TEXT NOT NULL,
+                timestamp DATETIME NOT NULL,
+                reason TEXT NOT NULL
 );
 '''
 

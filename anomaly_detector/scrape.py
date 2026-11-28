@@ -6,7 +6,7 @@
 import threading
 import mariadb
 import datetime
-from scapy.all import sniff, IP, TCP, UDP, ICMP
+from scapy.all import sniff, IP, TCP, UDP, ICMP, conf
 
 stop_event = threading.Event()
 db = None
@@ -24,6 +24,7 @@ sniff_thread = None
 def start_sniffing(app):
     global sniff_thread
     global db
+    conf.sniff_promisc = True
     sniff_thread = threading.Thread(target=_sniff, args=(app.app_context(), stop_event,))
     db = mariadb.connect(**app.config['DATABASE'])
     # Keep if from getting mad at me for spawning a thread
