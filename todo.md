@@ -1,11 +1,11 @@
  - [ ] UI
+   - [ ] Clear db button
    - [x] Dark mode
    - [ ] Dashboard
      - [ ] Analytics
        - [x] Live Updates
        - [x] Volume graph
        - [x] Protocol graphs
-       - [ ] Device specific stats
        - [ ] Show only last x minutes
      - [ ] Alerts
      - [x] Device registry
@@ -43,3 +43,4 @@
    - [ ] Graph displays microseconds
    - [ ] Password required to change darkmode
    - [ ] init-db does not create the alerts table
+   - [x] Inconsistencies with what graphs/db terminals are displaying and what the alert system is perceiving

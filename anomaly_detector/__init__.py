@@ -1,5 +1,6 @@
 import os
 from flask import Flask
+from apscheduler.schedulers.background import BackgroundScheduler
 
 def create_app(test_config=None):
     # Create and configure app
@@ -37,5 +38,11 @@ def create_app(test_config=None):
 
     from . import scrape
     scrape.start_sniffing(app)
+
+    alerts.init(app)
+    scheduler = BackgroundScheduler()
+    # TODO: every minute
+    scheduler.add_job(alerts.check_for_alerts, 'interval', seconds=30)
+    scheduler.start()
 
     return app

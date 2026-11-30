@@ -18,9 +18,18 @@ bp = Blueprint('data', __name__)
 def get_bokeh_theme():
     return built_in_themes['dark_minimal' if g.user['dark'] == 1 else 'caliber']
 
-@bp.route('/')
+@bp.route('/', methods=['GET', 'POST'])
 @login_required
 def index():
+    if request.method == 'POST':
+        if request.form.get('clear_db') != None and g.user['admin'] == 1:
+            db = get_db()
+            cur = db.cursor()
+            cur.execute("DELETE FROM packets;")
+            db.commit()
+            cur.close()
+        else:
+            flash("Non-admins cannot clear the database")
     # TODO: Graphs other than volume
     plots = []
     plots.append(make_volume_plot())
@@ -56,6 +65,9 @@ def volume():
     cur.execute("SELECT timestamp, COUNT(*) FROM packets GROUP BY timestamp")
     packet_volumes = cur.fetchall()
     cur.close()
+    # In case the db was just cleared
+    if len(packet_volumes) == 0:
+        return jsonify(date=[], number=[])
     times_bad_format, amounts = zip(*packet_volumes)
     times = []
     # TODO: Make this prettier
@@ -71,6 +83,9 @@ def tcp():
     cur.execute("SELECT timestamp, COUNT(*) FROM packets WHERE type='TCP' GROUP BY timestamp")
     packet_volumes = cur.fetchall()
     cur.close()
+    # In case the db was just cleared
+    if len(packet_volumes) == 0:
+        return jsonify(date=[], number=[])
     times_bad_format, amounts = zip(*packet_volumes)
     times = []
     # TODO: Make this prettier
@@ -86,6 +101,9 @@ def udp():
     cur.execute("SELECT timestamp, COUNT(*) FROM packets WHERE type='UDP' GROUP BY timestamp")
     packet_volumes = cur.fetchall()
     cur.close()
+    # In case the db was just cleared
+    if len(packet_volumes) == 0:
+        return jsonify(date=[], number=[])
     times_bad_format, amounts = zip(*packet_volumes)
     times = []
     # TODO: Make this prettier

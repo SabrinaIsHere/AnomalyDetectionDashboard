@@ -11,6 +11,10 @@
 
 {% block content %}
 
+<form method="post">
+  <input type="submit" name="clear_db" value="Clear Database">
+</form>
+
 {% for plot in plots %}
   {% for part in plot %}
     {{ part | safe }}

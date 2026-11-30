@@ -1,10 +1,17 @@
 {% extends 'base.html' %}
 
+{% block head %}
+<meta http-equiv="refresh" content="30">
+{% endblock %}
+
 {% block header %}
   <h1>{% block title %}Alerts{% endblock %}</h1>
 {% endblock %}
 
 {% block content %}
+  <form method="post">
+    <input type="submit" name="clear_all" value="Clear All">
+  </form>
   {% for alert in alerts %}
     <h4>{{ alert['device'] }}</h4>
 	<p>{{ alert['timestamp'] }}: {{ alert['reason'] }}<p>
