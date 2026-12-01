@@ -146,7 +146,6 @@ def check_for_alerts():
     global DB_ARGS
     db = mariadb.connect(**DB_ARGS)
     assert db != None
-    print("checking...")
     cur = db.cursor()
     for device in get_devices():
         avg, stddev = get_device_stats(device)

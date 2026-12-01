@@ -1,5 +1,5 @@
  - [ ] UI
-   - [ ] Clear db button
+   - [x] Clear db button
    - [x] Dark mode
    - [ ] Dashboard
      - [ ] Analytics
@@ -7,7 +7,7 @@
        - [x] Volume graph
        - [x] Protocol graphs
        - [ ] Show only last x minutes
-     - [ ] Alerts
+     - [x] Alerts
      - [x] Device registry
    - [x] Auth
      - [x] Account management
@@ -22,25 +22,23 @@
      - [x] Format
        - [x] MariaDB
        - [x] Packet storage format
- - [ ] Alerts
+ - [x] Alerts
    - [ ] ML
-     - [ ] Find existing model
-   - [ ] Statistical analysis
-     - [ ] Formulate bell curve
-   - [ ] Backend interfacing w/ frontend
+   - [x] Statistical analysis
  - [ ] Security
    - [ ] HTTPS (?)
+     - Just recommend caddy?
    - [ ] Move to gunicorn
-   - [ ] Don't hard code db password (prompt user for it or smth in setup)
-   - [ ] Mariadb at rest encryption
-   - [ ] Forms not being encrypted?
  - [ ] Setup
-   - [ ] Setup script
-   - [ ] Docker?
+   - [ ] Docker
+     - [ ] Setup mariadb outside of python ideally
+       - [ ] init-db does not create the alerts table
+     - [ ] Mariadb at rest encryption
+     - [ ] Don't hard code db password (prompt user for it or smth in setup)
  - [ ] Bugs
-   - [ ] When setting darkmode the page doesn't refresh
-   - [ ] Devices button has to be clicked twice
-   - [ ] Graph displays microseconds
-   - [ ] Password required to change darkmode
-   - [ ] init-db does not create the alerts table
+   - [x] When setting darkmode the page doesn't refresh
+   - [x] Devices button has to be clicked twice
+   - [x] Graph displays microseconds
+   - [x] Password required to change darkmode
    - [x] Inconsistencies with what graphs/db terminals are displaying and what the alert system is perceiving
+   - [x] Flash message needs darkmode styling

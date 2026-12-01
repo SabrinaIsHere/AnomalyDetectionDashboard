@@ -3,6 +3,7 @@
 # TODO: Separate data stuff with prefix from dashboard maybe?
 # TODO: Configurable display of data from last x minutes
 
+from datetime import datetime
 from flask import Blueprint, flash, g, redirect, render_template, request, jsonify, url_for
 from werkzeug.exceptions import abort
 from anomaly_detector.auth import login_required
@@ -59,6 +60,15 @@ def make_protocol_plot(protocol):
     # Return template shown to user
     return components(p, theme=get_bokeh_theme())
 
+# Thanks https://github.com/hhprogram/PyramidSite/blob/master/webgraphing/views/ajaxView.py#L36
+def unix_time_from_epoch(dt: datetime, milli=True):
+    """helper function that takes a datetime object and then returns the milli-seconds from epoch by default
+    if milli is false then returns the seconds from epoch"""
+    scalar = 1
+    if milli:
+        scalar = 1000
+    return (dt - datetime.utcfromtimestamp(0)).total_seconds()*scalar
+
 @bp.route('/volume', methods=['POST'])
 def volume():
     cur = g.db.cursor()
@@ -70,11 +80,9 @@ def volume():
         return jsonify(date=[], number=[])
     times_bad_format, amounts = zip(*packet_volumes)
     times = []
-    # TODO: Make this prettier
-    # TODO: Format is displaying wrong, sorting in ms buckets alongside seconds or whatever
     for time in times_bad_format:
-        # Bokeh apparently requires timestamp format for this
-        times.append(time.timestamp())
+        # Bokeh is weird about timedate formats
+        times.append(unix_time_from_epoch(time))
     return jsonify(date=times, number=amounts)
 
 @bp.route('/tcp', methods=['POST'])
@@ -88,11 +96,9 @@ def tcp():
         return jsonify(date=[], number=[])
     times_bad_format, amounts = zip(*packet_volumes)
     times = []
-    # TODO: Make this prettier
-    # TODO: Format is displaying wrong, sorting in ms buckets alongside seconds or whatever
     for time in times_bad_format:
-        # Bokeh apparently requires timestamp format for this
-        times.append(time.timestamp())
+        # Bokeh is weird about timedate formats
+        times.append(unix_time_from_epoch(time))
     return jsonify(date=times, number=amounts)
 
 @bp.route('/udp', methods=['POST'])
@@ -106,11 +112,9 @@ def udp():
         return jsonify(date=[], number=[])
     times_bad_format, amounts = zip(*packet_volumes)
     times = []
-    # TODO: Make this prettier
-    # TODO: Format is displaying wrong, sorting in ms buckets alongside seconds or whatever
     for time in times_bad_format:
-        # Bokeh apparently requires timestamp format for this
-        times.append(time.timestamp())
+        # Bokeh is weird about timedate formats
+        times.append(unix_time_from_epoch(time))
     return jsonify(date=times, number=amounts)
 
 # I don't think this needs to be live updating, might reevaluate, might add a refresh button
