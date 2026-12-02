@@ -1,0 +1,63 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    user: root
+    privileged: true
+    ports:
+      - "5000:5000"
+    networks:
+      - isolated
+      - public
+    depends_on:
+      db:
+        condition: service_healthy
+  sniff:
+    build: ./docker/sniff/
+    restart: unless-stopped
+    user: root
+    privileged: true
+    network_mode: host
+    environment:
+      DB_HOST: 10.89.0.4
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    privileged: true
+    image: docker.io/mariadb:latest
+    environment:
+      # TODO: Un-hardcode this
+      MARIADB_ROOT_PASSWORD: password
+      #MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-rootpass}
+      MARIADB_DATABASE: anomaly_detector
+      MARIADB_USER: ad
+      MARIADB_PASSWORD: ad
+      MYSQL_USER: ad
+      #MARIADB_PASSWORD: ${MARIADB_PASSWORD:-apppass}
+      MARIADB_AUTO_UPGRADE: "1"
+    #restart: unless-stopped
+    networks:
+        isolated:
+          ipv4_address: '10.89.0.4'
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  isolated:
+    internal: true   # No external connectivity
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.89.0.0/16
+  public: 
+
+volumes:
+  mariadb_data:

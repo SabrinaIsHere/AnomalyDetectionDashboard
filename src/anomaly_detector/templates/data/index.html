@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.2.min.js"></script>
+<script src="{{url_for('static', filename='data.js')}}"></script>
+{% endblock %}
+
+{% block header %}
+  <h1>{% block title %}Dashboard{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+
+<form method="post">
+  <input type="submit" name="clear_db" value="Clear Database">
+</form>
+
+{% for plot in plots %}
+  {% for part in plot %}
+    {{ part | safe }}
+  {% endfor %}
+{% endfor %}
+
+<button onClick="toggleDevices()">Devices</button>
+<div id="devicesDiv">
+  {% for ip in devices %}
+    <p>{{ ip }}</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

@@ -31,14 +31,24 @@
    - [ ] Move to gunicorn
  - [ ] Setup
    - [ ] Docker
-     - [ ] Setup mariadb outside of python ideally
-       - [ ] init-db does not create the alerts table
+     - [x] Setup mariadb outside of python ideally
+       - [x] init-db does not create the alerts table
      - [ ] Mariadb at rest encryption
      - [ ] Don't hard code db password (prompt user for it or smth in setup)
- - [ ] Bugs
+ - [x] Bugs
    - [x] When setting darkmode the page doesn't refresh
    - [x] Devices button has to be clicked twice
    - [x] Graph displays microseconds
    - [x] Password required to change darkmode
    - [x] Inconsistencies with what graphs/db terminals are displaying and what the alert system is perceiving
    - [x] Flash message needs darkmode styling
+  - [ ] Testing
+    - [ ] Security
+      - [ ] SQL injection
+      - [ ] MITM
+      - [ ] Unexpected form input
+    - [ ] Performance
+      - [ ] Record typical cpu usage
+      - [ ] Compare events alerted on to traditional firewall
+      - [ ] Try slowly ramping up traffic
+  - [ ] Update README.md
