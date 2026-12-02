@@ -28,13 +28,13 @@
  - [ ] Security
    - [ ] HTTPS (?)
      - Just recommend caddy?
-   - [ ] Move to gunicorn
- - [ ] Setup
-   - [ ] Docker
+   - [x] Move to gunicorn
+   - [ ] Mariadb at rest encryption
+   - [ ] Don't hard code db password (prompt user for it or smth in setup)
+ - [x] Setup
+   - [x] Podman
      - [x] Setup mariadb outside of python ideally
        - [x] init-db does not create the alerts table
-     - [ ] Mariadb at rest encryption
-     - [ ] Don't hard code db password (prompt user for it or smth in setup)
  - [x] Bugs
    - [x] When setting darkmode the page doesn't refresh
    - [x] Devices button has to be clicked twice
@@ -51,4 +51,4 @@
       - [ ] Record typical cpu usage
       - [ ] Compare events alerted on to traditional firewall
       - [ ] Try slowly ramping up traffic
-  - [ ] Update README.md
+  - [x] Update README.md

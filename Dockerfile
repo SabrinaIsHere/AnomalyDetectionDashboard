@@ -46,4 +46,5 @@ RUN setcap 'cap_net_raw=eip' .venv/bin/flask
 EXPOSE 5000
 
 # Set the default command to execute when the container starts
-CMD ["/app/.venv/bin/flask", "--app", "anomaly_detector", "run", "--host=0.0.0.0", "--port=5000"]
+#CMD ["/app/.venv/bin/flask", "--app", "anomaly_detector", "run", "--host=0.0.0.0", "--port=5000"]
+CMD [ "/app/.venv/bin/gunicorn", "-w", "4", "--bind", "0.0.0.0:5000", "anomaly_detector:create_app()" ]

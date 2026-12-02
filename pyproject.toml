@@ -13,6 +13,7 @@ dependencies = [
     "flask-apscheduler>=1.13.1",
     "scapy>=2.8.0",
 	"mariadb>=1.1.14",
+	"gunicorn",
 ]
 
 [build-system]

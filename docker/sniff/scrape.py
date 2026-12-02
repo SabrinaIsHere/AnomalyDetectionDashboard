@@ -79,5 +79,4 @@ def record_packet(packet):
 
 conf.sniff_promisc = True
 db = mariadb.connect(**DB_CONFIG)
-print("sniffing...")
 sniff(prn=packet_callback, store=0)

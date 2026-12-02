@@ -8,6 +8,12 @@ No AI was used in the creation of this work.
 
 #### Setup
 
+Ensure that switch is mirroring traffic to ethernet port or that wifi interface is connected, and that either are in promiscuous mode
+```
+ip a
+sudo ip link set [interface] promisc on
+```
+
 #### Podman/Docker (recommended)
 
 Ensure Podman (or Docker) is installed
@@ -62,3 +68,4 @@ Go to http://localhost:5000, log in with 'admin' for both username and password
 
 ### Known Issues
 Sometimes `sudo podman compose up` won't start certain containers or will start them out of order, try again and this typiucally goes away.
+Similarly there may be database errors when the webserver initializes, restart and it will likely go away.
