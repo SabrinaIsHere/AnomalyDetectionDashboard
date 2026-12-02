@@ -32,7 +32,7 @@ CREATE TABLE packets (
 --- Buffer alerts
 CREATE TABLE alerts (
                 id INTEGER PRIMARY KEY AUTO_INCREMENT,
-                device TEXT NOT NULL,
+                device TEXT UNIQUE NOT NULL,
                 timestamp DATETIME NOT NULL,
                 reason TEXT NOT NULL
 );

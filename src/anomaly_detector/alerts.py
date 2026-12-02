@@ -22,7 +22,7 @@ last_minute_cached = None
 DATETIME_FMT = "%Y-%m-%d %H:%M"
 # Minimum packets per minute to alert on
 # TODO: Configure via website
-alert_threshold = 50
+alert_threshold = 100
 
 
 # Evil function
@@ -80,16 +80,28 @@ def new_alert(device, time, reason):
     assert db != None
     cur = db.cursor()
     cur.execute(
-            "INSERT INTO alerts (device, timestamp, reason) VALUES((?), (?), (?))", 
-            (device, time, reason)
+            "SELECT * FROM alerts WHERE device = ?",
+            (device,)
     )
-    db.commit()
+    if len(cur.fetchall()) > 0:
+        cur.close()
+        return
+    try:
+        cur.execute(
+                "INSERT INTO alerts (device, timestamp, reason) VALUES((?), (?), (?))", 
+                (device, time, reason)
+        )
+        db.commit()
+    except:
+        # Might error out if duplicate device is added, ignore that
+        pass
     cur.close()
 
 def get_alerts():
     cur = g.db.cursor(dictionary=True)
     cur.execute("SELECT * FROM alerts")
     alerts = cur.fetchall()
+    cur.close()
     return alerts
 
 def get_devices():
@@ -154,23 +166,24 @@ def check_for_alerts():
         avg, stddev = get_device_stats(device)
         if avg == -1 or stddev == -1:
             continue
+        calculated_threshold = int(avg + (stddev * 3))
+        if calculated_threshold < alert_threshold:
+            continue
         # Get amount from last minute
         cur.execute(
                 "SELECT COUNT(*) FROM packets WHERE timestamp >= DATE_SUB(CURRENT_TIMESTAMP, INTERVAL 1 MINUTE) AND src = ?",
                 (device,)
         )
         last_minute = cur.fetchone()[0]
-        if last_minute > alert_threshold:
-            continue
         # If amount from last minute is above 2 stddevs of average, trigger an alert
-        if last_minute >= avg + (stddev * 2) and int(avg) > 1:
+        if last_minute >= calculated_threshold and int(avg) > 1:
             cur.execute(
                     "SELECT COUNT(*) FROM alerts WHERE device = ?",
                     (device,)
             )
             if cur.fetchone()[0] == 0:
-                new_alert(device, datetime.now(), f"Device traffic is above statistical threshold ({int(avg * (stddev * 3))} packets per minute)")
-
+                new_alert(device, datetime.now(), f"Device traffic ({last_minute} packets) is above statistical threshold ({calculated_threshold} per minute)")
+ 
     # I could rely on only checking once a minute but that feels brittle and annoying while testing
     if last_minute_cached == None or last_minute_cached != datetime.now().strftime(DATETIME_FMT):
         cache_minute()

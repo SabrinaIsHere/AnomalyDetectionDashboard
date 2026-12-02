@@ -24,11 +24,14 @@ def get_bokeh_theme():
 def index():
     if request.method == 'POST':
         if request.form.get('clear_db') != None and g.user['admin'] == 1:
-            db = get_db()
-            cur = db.cursor()
-            cur.execute("DELETE FROM packets;")
-            db.commit()
-            cur.close()
+            try:
+                db = get_db()
+                cur = db.cursor()
+                cur.execute("DELETE FROM packets;")
+                db.commit()
+                cur.close()
+            except:
+                flash("Internal database error. Please try again")
         else:
             flash("Non-admins cannot clear the database")
     # TODO: Graphs other than volume

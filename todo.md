@@ -44,11 +44,12 @@
    - [x] Flash message needs darkmode styling
   - [ ] Testing
     - [ ] Security
-      - [ ] SQL injection
-      - [ ] MITM
+      - [x] SQL injection
+      - [x] MITM
       - [ ] Unexpected form input
+      - [x] XSS
     - [ ] Performance
-      - [ ] Record typical cpu usage
+      - [x] Record typical cpu usage
       - [ ] Compare events alerted on to traditional firewall
-      - [ ] Try slowly ramping up traffic
+      - [x] Try slowly ramping up traffic
   - [x] Update README.md
