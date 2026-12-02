@@ -20,6 +20,9 @@ DB_ARGS = ""
 device_minutes = defaultdict(lambda: defaultdict(int))
 last_minute_cached = None
 DATETIME_FMT = "%Y-%m-%d %H:%M"
+# Minimum packets per minute to alert on
+# TODO: Configure via website
+alert_threshold = 50
 
 
 # Evil function
@@ -157,8 +160,10 @@ def check_for_alerts():
                 (device,)
         )
         last_minute = cur.fetchone()[0]
+        if last_minute > alert_threshold:
+            continue
         # If amount from last minute is above 2 stddevs of average, trigger an alert
-        if last_minute >= avg + (stddev * 2) and int(avg) > 1 and last_minute > 10:
+        if last_minute >= avg + (stddev * 2) and int(avg) > 1:
             cur.execute(
                     "SELECT COUNT(*) FROM alerts WHERE device = ?",
                     (device,)

@@ -1,8 +1,10 @@
 ### Final Project
 
-Network monitoring and anomoly detection dashboard, uses sqlite3 database to store and process data
+Network monitoring and anomaly detection dashboard, uses mariadb to store and process data and scapy to sniff traffic. Containerized with podman. Strongly recommended that a reverse proxy is used when deploying, i.e. caddy.
 
-Based on [this tutorial](https://flask.palletsprojects.com/en/stable/tutorial/), linux required
+Based on [this tutorial](https://flask.palletsprojects.com/en/stable/tutorial/)
+
+Only tested on linux.
 
 No AI was used in the creation of this work.
 
