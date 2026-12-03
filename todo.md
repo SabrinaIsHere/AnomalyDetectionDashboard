@@ -1,4 +1,4 @@
- - [ ] UI
+ - [x] UI
    - [x] Clear db button
    - [x] Dark mode
    - [ ] Dashboard
@@ -26,7 +26,7 @@
    - [ ] ML
    - [x] Statistical analysis
  - [ ] Security
-   - [ ] HTTPS (?)
+   - [x] HTTPS (?)
      - Just recommend caddy?
    - [x] Move to gunicorn
    - [ ] Mariadb at rest encryption
@@ -42,14 +42,14 @@
    - [x] Password required to change darkmode
    - [x] Inconsistencies with what graphs/db terminals are displaying and what the alert system is perceiving
    - [x] Flash message needs darkmode styling
-  - [ ] Testing
+  - [x] Testing
     - [ ] Security
       - [x] SQL injection
       - [x] MITM
       - [ ] Unexpected form input
       - [x] XSS
-    - [ ] Performance
+    - [x] Performance
       - [x] Record typical cpu usage
-      - [ ] Compare events alerted on to traditional firewall
+      - [x] Compare events alerted on to traditional firewall
       - [x] Try slowly ramping up traffic
   - [x] Update README.md
